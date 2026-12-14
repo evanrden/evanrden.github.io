@@ -57,7 +57,7 @@
             padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
   .links { font-size: 15px; display: flex; gap: 20px; flex-wrap: wrap; }
   .shot { margin: 0; align-self: start; }
-  .shot img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px;
+  .shot img, .shot video { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px;
               background: #fff; }
   .shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
 
@@ -123,9 +123,10 @@
     <div class="links"><a href="https://github.com/evanrden/mini-hris">Code and screenshots</a></div>
   </div>
   <figure class="shot">
-    <img src="assets/hris-payroll.webp" width="1200" height="750" loading="lazy"
-         alt="Mini HRIS payroll page: a month in draft with totals for earnings, BPJS, PPh 21 and net pay, and a payslip per employee">
-    <figcaption>The payroll page, with demo data.</figcaption>
+    <video src="assets/mini-hris-tour.mp4" poster="assets/hris-payroll.webp" width="1280" height="800"
+           controls muted playsinline preload="none"
+           aria-label="A 30-second tour of Mini HRIS with demo data: sign-in, dashboard, employees, monthly recap, leave, payroll and a payslip"></video>
+    <figcaption>A 30-second tour, with demo data.</figcaption>
   </figure>
 </article>
 
