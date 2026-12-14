@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evan Arden Goenawan · Software Engineer</title>
+<meta name="description" content="Evan Arden Goenawan, software engineer in Jakarta. Projects: an HR and payroll system, a receipt reader that checks its own AI, an inventory decision support system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f2ec;
+    --ink: #1c1b18;
+    --muted: #6a655c;
+    --line: #dcd6cb;
+    --accent: #1d6b4f;
+    --accent-soft: #e3ede7;
+    --serif: "Newsreader", Georgia, serif;
+    --sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 17px/1.6 var(--sans);
+  }
+  a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .page { max-width: 1080px; margin: 0 auto; padding: 72px 32px 96px; }
+
+  header { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px; align-items: end;
+           padding-bottom: 40px; border-bottom: 1px solid var(--ink); }
+  h1 { font: 600 clamp(40px, 6vw, 68px)/1.02 var(--serif); letter-spacing: -0.02em; margin: 0 0 20px; }
+  .intro { font-size: 19px; max-width: 34em; margin: 0; text-wrap: pretty; }
+  .contact { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  .contact li { padding: 7px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
+  .contact li:last-child { border-bottom: 1px solid var(--line); }
+  .contact span { color: var(--muted); }
+
+  h2 { font: 500 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+       margin: 56px 0 8px; }
+
+  .project { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px;
+             padding: 36px 0; border-bottom: 1px solid var(--line); }
+  .project:last-of-type { border-bottom: 0; }
+  .num { font: 500 13px var(--mono); color: var(--muted); }
+  h3 { font: 600 30px/1.15 var(--serif); margin: 6px 0 4px; letter-spacing: -0.01em; }
+  .stack { font: 400 13.5px var(--mono); color: var(--muted); margin: 0 0 14px; }
+  .project p { margin: 0 0 14px; text-wrap: pretty; }
+  .facts { margin: 0 0 18px; padding: 0; list-style: none; }
+  .facts li { padding-left: 18px; position: relative; margin-bottom: 8px; }
+  .facts li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
+  .figure { font-family: var(--mono); font-size: 0.94em; background: var(--accent-soft); color: var(--accent);
+            padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+  .links { font-size: 15px; display: flex; gap: 20px; flex-wrap: wrap; }
+  .shot { margin: 0; align-self: start; }
+  .shot img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px;
+              background: #fff; }
+  .shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  .text-only .aside { padding-top: 34px; }
+  .text-only .facts { margin: 0; }
+  .text-only .links { margin-top: 4px; }
+  .smaller { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 8px; }
+  .smaller h3 { font-size: 24px; }
+
+  .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; }
+  .about p { margin: 0 0 14px; }
+  .timeline { margin: 0; padding: 0; list-style: none; font-size: 15.5px; }
+  .timeline li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .timeline time { font: 400 13.5px/1.9 var(--mono); color: var(--muted); }
+  .timeline b { font-weight: 600; }
+
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--ink); font-size: 15px; color: var(--muted);
+           display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 820px) {
+    .page { padding: 40px 20px 64px; }
+    header, .project, .about, .smaller { grid-template-columns: 1fr; gap: 24px; }
+    .project { padding: 28px 0; }
+    .shot { order: -1; }
+    .text-only .aside { padding-top: 0; order: 0; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+    .contact li { padding: 11px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div>
+    <h1>Evan Arden<br>Goenawan</h1>
+    <p class="intro">I'm a software engineering graduate in Jakarta. I build backend services and web apps in
+      Python and PHP, and I like work where the numbers have to come out right: payroll, stock, receipts.
+      Before software I studied business management and interned in finance, matching payments to invoices.</p>
+  </div>
+  <ul class="contact">
+    <li><span>Email</span> <a href="mailto:linkedinwithnave@gmail.com">linkedinwithnave@gmail.com</a></li>
+    <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/evanarden">in/evanarden</a></li>
+    <li><span>GitHub</span> <a href="https://github.com/evanrden">evanrden</a></li>
+    <li><span>Based in</span> Jakarta, Indonesia</li>
+  </ul>
+</header>
+
+<main>
+<h2>Projects</h2>
+
+<article class="project">
+  <div>
+    <div class="num">01</div>
+    <h3>Mini HRIS</h3>
+    <p class="stack">Laravel 13 · Livewire 4 · PostgreSQL</p>
+    <p>An HR system for Indonesian companies: employees, attendance, leave, overtime and the monthly payroll.</p>
+    <ul class="facts">
+      <li>Payroll with PPh 21 (TER) and BPJS, PDF payslips and the bank transfer list for a locked month.</li>
+      <li>Reads the raw logs from ZKTeco, BioTime and Fingerspot fingerprint machines and turns them into a monthly recap.</li>
+      <li><span class="figure">534</span> tests, run against both SQLite and PostgreSQL on every push.</li>
+    </ul>
+    <div class="links"><a href="https://github.com/evanrden/mini-hris">Code and screenshots</a></div>
+  </div>
+  <figure class="shot">
+    <img src="assets/hris-payroll.webp" width="1200" height="750" loading="lazy"
+         alt="Mini HRIS payroll page: a month in draft with totals for earnings, BPJS, PPh 21 and net pay, and a payslip per employee">
+    <figcaption>The payroll page, with demo data.</figcaption>
+  </figure>
+</article>
+
+<article class="project">
+  <div>
+    <div class="num">02</div>
+    <h3>Receipt Reader</h3>
+    <p class="stack">Python · FastAPI · Ollama (local vision model)</p>
+    <p>Photos and PDFs of Indonesian receipts go in, a checked Excel sheet comes out. A vision model reads each
+      receipt, then the code checks the reading against the receipt's own sums and flags anything that doesn't add up.</p>
+    <ul class="facts">
+      <li>Tested on receipts it had never seen, from a public dataset: <span class="figure">81–89%</span> read fully right, totals right on <span class="figure">90–97%</span>.</li>
+      <li>I also wrote down what didn't work: the newer model scored worse, and asking the model to look again never helped.</li>
+    </ul>
+    <div class="links"><a href="https://github.com/evanrden/receipt-reader">Code and measurements</a></div>
+  </div>
+  <figure class="shot">
+    <img src="assets/receipt-review.webp" width="1200" height="713" loading="lazy"
+         alt="Receipt Reader review page: the receipt photo next to the reading, with a wrong line total highlighted">
+    <figcaption>Reviewing a reading: a wrong line total is caught while typing.</figcaption>
+  </figure>
+</article>
+
+<article class="project text-only">
+  <div>
+    <div class="num">03</div>
+    <h3>Inventory decision support</h3>
+    <p class="stack">FastAPI · PostgreSQL · Next.js · final-year project</p>
+    <p>Built for UD Jaya Agung Makmur, a kitchenware distributor, to decide what to reorder and when.</p>
+  <div class="links"><a href="https://github.com/evanrden/tugasakhir">Code (README in Indonesian)</a></div>
+  </div>
+  <div class="aside">
+    <ul class="facts">
+      <li>Sorts every product into A, B or C, forecasts demand per product (Holt-Winters or moving averages, by class),
+        and works out EOQ, safety stock and the reorder point.</li>
+      <li>Suggests what to order and from which supplier. Runs offline on the owner's computer, with Excel and PDF reports.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="project">
+  <div>
+    <div class="num">04</div>
+    <h3>License plate detector</h3>
+    <p class="stack">PyTorch · YOLOv5 · group project</p>
+    <p>Finds cars and their plates in photos and webcam video. My part was the data: 666 photos collected and labelled by hand.</p>
+    <ul class="facts">
+      <li>When I came back to it, I found the test set was leaking twice: the same photos, and near-copies under other names, were also in training.</li>
+      <li>After splitting by photo groups and retraining, the honest score is <span class="figure">mAP@0.5 0.91</span>, down from a leaky 0.94.</li>
+    </ul>
+    <div class="links"><a href="https://github.com/evanrden/plate-detector">Code and the write-up</a></div>
+  </div>
+  <figure class="shot">
+    <img src="assets/plates-demo.webp" width="968" height="608" loading="lazy"
+         alt="Four street photos with boxes around cars and their license plates; the plates are pixelated">
+    <figcaption>Detections on test photos; plates pixelated.</figcaption>
+  </figure>
+</article>
+
+<article class="project text-only">
+  <div>
+    <div class="num">05</div>
+    <h3>AI Inbox Notifier</h3>
+    <p class="stack">Python · IMAP · Gemini · Windows tray</p>
+    <p>Watches an inbox, asks Gemini how important each new email is, and shows a desktop notification with a
+      one-line summary. Urgent mail is loud; newsletters are grouped into one quiet notification.</p>
+  <div class="links"><a href="https://github.com/evanrden/ai-inbox-notifier">Code</a></div>
+  </div>
+  <div class="aside">
+    <ul class="facts">
+      <li>Opens the mailbox read-only, so it never marks anything as read.</li>
+      <li>Stops retrying an email after three failures and waits when Gemini's rate limit is hit. <span class="figure">40</span> tests.</li>
+    </ul>
+  </div>
+</article>
+</main>
+
+<section>
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p>I came to software from business, and it shows in what I pick to build: the HR system, the inventory
+        system and the receipt reader all deal with money or stock, where a wrong number costs someone.
+        So I test those parts hardest, and I write down how I measured things, including when an idea didn't work.</p>
+    </div>
+    <ul class="timeline">
+      <li><time>2022 – 2026</time><div><b>Prasetiya Mulya University</b><br>Bachelor's, Software Engineering</div></li>
+      <li><time>2020 – 2024</time><div><b>BINUS Online University</b><br>Bachelor's, Business Management</div></li>
+      <li><time>2025 – 2026</time><div><b>Multi Trading Pratama</b><br>Digital marketing intern</div></li>
+      <li><time>2023 – 2024</time><div><b>Jaya Agung Makmur</b><br>Finance and data operations intern: matched payments to invoices</div></li>
+      <li><time>2022 – 2023</time><div><b>Eazy Property</b><br>Data entry intern</div></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span>Evan Arden Goenawan · Jakarta</span>
+  <a href="mailto:linkedinwithnave@gmail.com">linkedinwithnave@gmail.com</a>
+</footer>
+
+</div>
+</body>
+</html>
