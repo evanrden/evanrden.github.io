@@ -105,7 +105,7 @@
   <div>
     <h1>Evan Arden<br>Goenawan</h1>
     <p class="intro">I'm a software engineering graduate in Jakarta. I build backend services and web apps in
-      Python and PHP, and I like work where the numbers have to come out right: payroll, stock, receipts.
+      Python, PHP and Java, and I like work where the numbers have to come out right: payroll, loans, stock, receipts.
       Before software I studied business management and interned in finance, matching payments to invoices.</p>
   </div>
   <ul class="contact">
@@ -140,9 +140,26 @@
   </figure>
 </article>
 
-<article class="project">
+<article class="project text-only">
   <div>
     <div class="num">02</div>
+    <h3>Loan installment API</h3>
+    <p class="stack">Java 21 · Spring Boot · PostgreSQL</p>
+    <p>The backend of a pay-later app: it creates a loan and its monthly schedule, takes payments
+      (oldest month first; late fee, then interest, then principal) and adds a daily late fee, capped, on overdue months.</p>
+  <div class="links"><a href="https://github.com/evanrden/loan-installments">Code and the decisions behind it</a></div>
+  </div>
+  <div class="aside">
+    <ul class="facts">
+      <li>A test that sent 8 payments at once found that only one reached the loan. Locking the loan row fixed it.</li>
+      <li>A phone that retries a payment is charged once, through idempotency keys. <span class="figure">64</span> tests on a real PostgreSQL.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="project">
+  <div>
+    <div class="num">03</div>
     <h3>Receipt Reader</h3>
     <p class="stack">Python · FastAPI · Ollama (local vision model)</p>
     <p>Photos and PDFs of Indonesian receipts go in, a checked Excel sheet comes out. A vision model reads each
@@ -162,7 +179,7 @@
 
 <article class="project text-only">
   <div>
-    <div class="num">03</div>
+    <div class="num">04</div>
     <h3>Inventory decision support</h3>
     <p class="stack">FastAPI · PostgreSQL · Next.js · final-year project</p>
     <p>Built for UD Jaya Agung Makmur, a kitchenware distributor, to decide what to reorder and when.</p>
@@ -179,7 +196,7 @@
 
 <article class="project">
   <div>
-    <div class="num">04</div>
+    <div class="num">05</div>
     <h3>License plate detector</h3>
     <p class="stack">PyTorch · YOLOv5 · group project</p>
     <p>Finds cars and their plates in photos and webcam video. My part was the data: 666 photos collected and labelled by hand.</p>
@@ -198,7 +215,7 @@
 
 <article class="project text-only">
   <div>
-    <div class="num">05</div>
+    <div class="num">06</div>
     <h3>AI Inbox Notifier</h3>
     <p class="stack">Python · IMAP · Gemini · Windows tray</p>
     <p>Watches an inbox, asks Gemini how important each new email is, and shows a desktop notification with a
@@ -218,7 +235,7 @@
   <h2>About</h2>
   <div class="about">
     <div>
-      <p>I came to software from business, and it shows in what I pick to build: the HR system, the inventory
+      <p>I came to software from business, and it shows in what I pick to build: the HR system, the loan API, the inventory
         system and the receipt reader all deal with money or stock, where a wrong number costs someone.
         So I test those parts hardest, and I write down how I measured things, including when an idea didn't work.</p>
     </div>
