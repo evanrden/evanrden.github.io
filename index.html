@@ -105,7 +105,7 @@
   <div>
     <h1>Evan Arden<br>Goenawan</h1>
     <p class="intro">I'm a software engineering graduate in Jakarta. I build backend services and web apps in
-      Python, PHP and Java, and I like work where the numbers have to come out right: payroll, loans, stock, receipts.
+      Python, PHP, Java and Node.js, and I like work where the numbers have to come out right: payroll, loans, stock, receipts.
       Before software I studied business management and interned in finance, matching payments to invoices.</p>
   </div>
   <ul class="contact">
@@ -157,9 +157,26 @@
   </div>
 </article>
 
-<article class="project">
+<article class="project text-only">
   <div>
     <div class="num">03</div>
+    <h3>Stock distribution API</h3>
+    <p class="stack">Node.js · TypeScript · Fastify · PostgreSQL · Docker</p>
+    <p>Moves stock from a central warehouse to stores, the way a cosmetics distributor does: the batch that expires
+      first ships first, and when stores ask for more than there is, each gets a fair share in whole units.</p>
+  <div class="links"><a href="https://github.com/evanrden/stock-distribution">Code and the decisions behind it</a></div>
+  </div>
+  <div class="aside">
+    <ul class="facts">
+      <li>Shipments are tracked from the shelf to the store, units counted short on arrival are recorded as lost, and an audit checks that every unit adds up.</li>
+      <li>My first concurrency tests passed even with the locks deleted. I rewrote them so each lock has a test that fails without it. <span class="figure">101</span> tests on a real PostgreSQL.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="project">
+  <div>
+    <div class="num">04</div>
     <h3>Receipt Reader</h3>
     <p class="stack">Python · FastAPI · Ollama (local vision model)</p>
     <p>Photos and PDFs of Indonesian receipts go in, a checked Excel sheet comes out. A vision model reads each
@@ -179,7 +196,7 @@
 
 <article class="project text-only">
   <div>
-    <div class="num">04</div>
+    <div class="num">05</div>
     <h3>Inventory decision support</h3>
     <p class="stack">FastAPI · PostgreSQL · Next.js · final-year project</p>
     <p>Built for UD Jaya Agung Makmur, a kitchenware distributor, to decide what to reorder and when.</p>
@@ -196,7 +213,7 @@
 
 <article class="project">
   <div>
-    <div class="num">05</div>
+    <div class="num">06</div>
     <h3>License plate detector</h3>
     <p class="stack">PyTorch · YOLOv5 · group project</p>
     <p>Finds cars and their plates in photos and webcam video. My part was the data: 666 photos collected and labelled by hand.</p>
@@ -215,7 +232,7 @@
 
 <article class="project text-only">
   <div>
-    <div class="num">06</div>
+    <div class="num">07</div>
     <h3>AI Inbox Notifier</h3>
     <p class="stack">Python · IMAP · Gemini · Windows tray</p>
     <p>Watches an inbox, asks Gemini how important each new email is, and shows a desktop notification with a
@@ -235,7 +252,7 @@
   <h2>About</h2>
   <div class="about">
     <div>
-      <p>I came to software from business, and it shows in what I pick to build: the HR system, the loan API, the inventory
+      <p>I came to software from business, and it shows in what I pick to build: the HR system, the loan and stock APIs, the inventory
         system and the receipt reader all deal with money or stock, where a wrong number costs someone.
         So I test those parts hardest, and I write down how I measured things, including when an idea didn't work.</p>
     </div>
