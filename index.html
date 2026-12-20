@@ -161,7 +161,7 @@
   <div>
     <div class="num">03</div>
     <h3>Stock distribution API</h3>
-    <p class="stack">Node.js · TypeScript · Fastify · PostgreSQL · Docker</p>
+    <p class="stack">Node.js · TypeScript · Fastify · PostgreSQL · Docker · Prometheus</p>
     <p>Moves stock from a central warehouse to stores, the way a cosmetics distributor does: the batch that expires
       first ships first, and when stores ask for more than there is, each gets a fair share in whole units.</p>
   <div class="links"><a href="https://github.com/evanrden/stock-distribution">Code and the decisions behind it</a></div>
@@ -169,7 +169,7 @@
   <div class="aside">
     <ul class="facts">
       <li>Shipments are tracked from the shelf to the store, units counted short on arrival are recorded as lost, and an audit checks that every unit adds up.</li>
-      <li>My first concurrency tests passed even with the locks deleted. I rewrote them so each lock has a test that fails without it. <span class="figure">101</span> tests on a real PostgreSQL.</li>
+      <li>My first concurrency tests passed even with the locks deleted. I rewrote them so each lock has a test that fails without it. <span class="figure">108</span> tests on a real PostgreSQL, plus a Grafana dashboard.</li>
     </ul>
   </div>
 </article>
